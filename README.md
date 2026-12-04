@@ -1,5 +1,7 @@
 # RH850 Classical CAN device App
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 Application for R7F701684,paired with the same-parent
 `Sample_Project_RH850_S1_Boot_loader_CAN` project.
 This project includes its own HAL sources, configuration and PowerShell build tools.
@@ -12,18 +14,13 @@ This project includes its own HAL sources, configuration and PowerShell build to
 | `app_irq_handlers.h` | App-local `X(EIINT_channel, global_ISR)` mapping |
 | `app_runtime_log.h` | UART demonstration tag,such as V1/V2 |
 
-Version is packed0x00MMmmpp. Default version control0 permits any App version.
-Policy1 on a valid installed App accepts same/newer on normal START.
-The Boot minimum version is independent of the App release version.
-Generated identity/vector files are outputs,not authoring inputs.
-The paired Boot's `can_port_config.h` enables CAN1/CAN4;the App uses
-that same selection. Port/pin/buffer configuration is described in the Boot README.
+- Version is packed 0x00MMmmpp. Default version control 0 permits any App version. Policy 1 on a valid installed App accepts same/newer on normal START. Boot minimum version is independent of App release version.
+- Generated identity/vector files are outputs, not authoring inputs.
+- Local `can_port_config.h` enables CAN1/CAN4; keep its selection compatible with the paired Boot. Port/pin/buffer configuration is described in the Boot README.
 
-The paired Boot also supplies `hal/can`: the shared v4 service/driver,
-with EVM-specific board/config adapters. App RX remains IRQ-owned; foreground
-work consumes complete frames and TX completion events. The ISP reply wrapper
-reports success only after matching hardware completion,not queue admission.
-See the Boot README's CAN service section for ownership and explicit controls.
+- App contains its own `hal/can`: the shared v4 service/driver and EVM-specific board/config adapters.
+- App RX remains IRQ-owned. Foreground work consumes complete frames and TX completion events. The ISP reply wrapper reports success only after matching hardware completion, not queue admission.
+- See the Boot README's CAN service section for ownership and explicit controls.
 
 Use no-channel global interrupt handlers with EIRET. Channel23 is the shared CAN RX FIFO IRQ;
 84 is OSTM0 tick. Other channel indexes come from this MCU's hardware manual
@@ -36,7 +33,7 @@ count. Boot and App may use the same function names in separate images.
 From this project directory:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 CS+ Rebuild then uses local pre/post hooks. Requires CS+/CC-RH and PowerShell,
@@ -118,11 +115,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## Diagnostic text output
 

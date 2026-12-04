@@ -30,11 +30,17 @@ count. Boot and App may use the same function names in separate images.
 
 ## Build and artifacts
 
+Open this project's `.mtpj` in CS+ with CC-RH and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 From this project directory:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 CS+ Rebuild then uses local pre/post hooks. Requires CS+/CC-RH and PowerShell,
 not Python. App-only builds do not rebuild or rewrite Boot images.
@@ -162,3 +168,10 @@ Format examples and the mode table are described in the
 - Diagnostic UART0 uses115200,8-N-1. Terminal TX connects to device UART0 RX with a common ground.
 - Sending `z` or `Z` requests a normal MCU reset from the foreground loop.
 - App restart follows the existing Boot/App validation flow. Tool Enter Boot remains the separate update-mode operation.
+
+## Role and startup flow
+
+- Role: App.
+- [RH850 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.

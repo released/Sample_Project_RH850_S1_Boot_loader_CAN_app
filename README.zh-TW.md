@@ -26,11 +26,17 @@ R7F701684 的 App，配對同一上層目錄的 `Sample_Project_RH850_S1_Boot_lo
 
 ## 建置與產物
 
+以 CS+ 與 CC-RH 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 從此工程目錄執行：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 CS+ Rebuild 使用本地 pre／post hooks。需要 CS+／CC-RH 與既有 PowerShell hooks，不需要 Python。App-only 建置不重建或改寫 Boot 映像。
 
@@ -133,3 +139,10 @@ Format 範例與 mode table 見 [RH850 Log 指南](https://released.github.io/sl
 - 診斷 UART0 使用 115200、8-N-1。Terminal TX 接 Device UART0 RX，兩端共地。
 - 傳送 `z` 或 `Z`，由前景迴圈要求一般 MCU reset。
 - App 重啟沿用既有 Boot／App 驗證流程。Tool Enter Boot 仍為獨立的更新模式操作。
+
+## 角色與啟動流程
+
+- 角色：App。
+- [RH850／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。

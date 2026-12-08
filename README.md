@@ -32,15 +32,7 @@ count. Boot and App may use the same function names in separate images.
 
 Open this project's `.mtpj` in CS+ with CC-RH and select **Build / Rebuild**. Existing project build hooks run automatically.
 
-<details><summary>Optional command-line build</summary>
-
 From this project directory:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
 
 CS+ Rebuild then uses local pre/post hooks. Requires CS+/CC-RH and PowerShell,
 not Python. App-only builds do not rebuild or rewrite Boot images.
@@ -96,14 +88,10 @@ Code Generator or Smart Configurator, then rebuild to validate the image and vec
 
 ## Project layout and standalone build
 
-This project includes its own source files, configuration headers and build tools.
-A sibling Boot, App or Transfer checkout is not required to compile it.
-Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
-Build with CS+ Rebuild, or run the local PowerShell entry:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- This project includes its own source files, configuration headers and build tools.
+- A sibling Boot, App or Transfer checkout is not required to compile it.
+- Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
+- Open the project in CS+, select `DefaultBuild`, then **Build / Rebuild**. Existing project hooks run automatically.
 
 | Location | Responsibility |
 | --- | --- |
